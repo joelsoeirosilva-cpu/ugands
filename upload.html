@@ -1275,15 +1275,12 @@ logoutBtn.addEventListener("click", async () => {
 
 });
 
-document
-.getElementById("previewBtn")
-.addEventListener("click", () => {
+function renderPreview() {
 
-	const ignoreHeader =
-    document.getElementById(
-        "ignoreHeader"
-    ).checked;
-
+    const ignoreHeader =
+        document.getElementById(
+            "ignoreHeader"
+        ).checked;
 
     const mode =
         document.querySelector(
@@ -1296,7 +1293,6 @@ document
             document.getElementById(
                 "participantsText"
             ).value.trim();
-			
 
         const manualParticipants =
             manualText
@@ -1304,26 +1300,26 @@ document
                 .map(name => name.trim())
                 .filter(name => name);
 
-let html = `
+        let html = `
 <h3>Data Preview</h3>
 <div style="max-width:500px;margin:auto;">
 `;
 
-manualParticipants.forEach(name => {
+        manualParticipants.forEach(name => {
 
-    html += `
-    <div style="
-        background:white;
-        padding:15px;
-        margin-bottom:10px;
-        border-radius:10px;
-        border:1px solid #ddd;
-    ">
-        ${name}
-    </div>
-    `;
+            html += `
+<div style="
+background:white;
+padding:15px;
+margin-bottom:10px;
+border-radius:10px;
+border:1px solid #ddd;
+">
+${name}
+</div>
+`;
 
-});
+        });
 
         document.getElementById(
             "previewTitle"
@@ -1336,44 +1332,67 @@ manualParticipants.forEach(name => {
 
     } else {
 
+        const count =
+            uploadedRows.length -
+            (ignoreHeader ? 1 : 0);
+
         document.getElementById(
             "previewTitle"
         ).innerText =
-            `Data Preview • ${uploadedRows.length} Records`;
-let html = "";
+            `Data Preview • ${count} Records`;
 
-const startRow =
-    mode === "file" && ignoreHeader
-        ? 1
-        : 0;
+        let html = "";
 
-for(let i = startRow; i < uploadedRows.length; i++){
+        const startRow =
+            ignoreHeader ? 1 : 0;
 
-    html += `
-        <div style="
-            background:white;
-            padding:15px;
-            margin-bottom:10px;
-            border-radius:10px;
-            border:1px solid #ddd;
-        ">
-            ${uploadedRows[i][0]}
-        </div>
-    `;
+        for (
+            let i = startRow;
+            i < uploadedRows.length;
+            i++
+        ) {
+
+            html += `
+<div style="
+background:white;
+padding:15px;
+margin-bottom:10px;
+border-radius:10px;
+border:1px solid #ddd;
+">
+${uploadedRows[i][0]}
+</div>
+`;
+
+        }
+
+        document.getElementById(
+            "previewContent"
+        ).innerHTML = html;
+    }
 
 }
 
-document.getElementById(
-    "previewContent"
-).innerHTML = html;
+document
+.getElementById("previewBtn")
+.addEventListener("click", () => {
 
-    }
+    renderPreview();
 
     document.getElementById(
         "previewModal"
     ).style.display = "flex";
 
 });
+
+document
+.getElementById("ignoreHeader")
+.addEventListener("change", () => {
+
+    renderPreview();
+
+});
+
 document
 .getElementById("closePreviewBtn")
 .addEventListener("click", () => {
