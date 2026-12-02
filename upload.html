@@ -116,10 +116,35 @@ input[type=file]{
 }
 
 .layout{
-    display:grid;
-    grid-template-columns:1.2fr 1fr 1fr;
+    display:flex;
+    flex-direction:column;
     gap:30px;
     margin-top:30px;
+}
+
+.step-card{
+    background:#ffffff;
+    border:1px solid #e5e7eb;
+    border-radius:20px;
+    padding:30px;
+}
+
+.step-label{
+    display:inline-block;
+
+    background:#dbeafe;
+    color:#2563eb;
+
+    padding:6px 12px;
+
+    border-radius:999px;
+
+    font-size:12px;
+    font-weight:700;
+
+    letter-spacing:.5px;
+
+    margin-bottom:15px;
 }
 
 .step-card{
@@ -308,7 +333,7 @@ input[type=file]{
 
 <div class="card">
 
-<h1>Upload Your File</h1>
+<h1>STEP 1 - Upload Your File</h1>
 
 <p>
 Upload an Excel (one data column) or CSV file and choose how you want to transform your data. 
@@ -410,7 +435,7 @@ margin-bottom:20px;
 <!-- Templates -->
 <div class="templates">
 
-    <h2>Choose Template</h2>
+    <h2>STEP 2 - Choose Template</h2>
 
     <div class="template selected" data-template="attendance">
         ✅ Tracker List<br> Perfect for tracking attendance, tasks and completion status.
@@ -704,7 +729,7 @@ z-index:9999;
     <div class="generate-card">
 
         <div class="generate-text">
-            <h2>Ready to Build Your App?</h2>
+            <h2>STEP 3 - Ready to Build Your App?</h2>
             <p>
                 If your data is loaded and your template is selected.
                 Generate the application and start using it instantly.
