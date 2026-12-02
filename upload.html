@@ -590,10 +590,41 @@ margin-bottom:20px;
     <p>
         Review your settings and create your application.
     </p>
+	
+	<div style="
+    margin-top:20px;
+    padding:15px;
+    background:#fff7ed;
+    border:1px solid #fdba74;
+    border-radius:10px;
+">
+
+    <label style="
+        display:flex;
+        gap:10px;
+        align-items:flex-start;
+        cursor:pointer;
+    ">
+
+        <input
+            type="checkbox"
+            id="privacyConsent"
+        >
+
+        <span>
+            I confirm that I have the right to use and share the uploaded data,
+            that I will not upload sensitive personal information, and that I am
+            responsible for ensuring compliance with applicable privacy laws,
+            including GDPR.
+        </span>
+
+    </label>
+
+</div>
 
     <button
         class="generate-cta"
-        id="generateBtn">
+        id="generateBtn">			
         🚀 Generate Application
     </button>
 
@@ -1039,6 +1070,19 @@ window.previewParticipants = participants;
 document
 .getElementById("generateBtn")
 .addEventListener("click", async function(){
+
+if (
+    !document.getElementById(
+        "privacyConsent"
+    ).checked
+) {
+
+    alert(
+        "Please confirm the privacy notice before generating the application."
+    );
+
+    return;
+}
 
 const ignoreHeader =
     document.getElementById(
