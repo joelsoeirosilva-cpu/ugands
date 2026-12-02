@@ -807,6 +807,8 @@ let uploadedRows = [];
 let selectedTemplate = "attendance";
 let continueGeneration = false;
 let lastDefaultTitle = "Tracker List";
+let lastDefaultFirstColumn = "List";
+let lastDefaultSecondColumn = "Status";
 
 const supabaseUrl =
 "https://jrowpoyottntwmpvqaks.supabase.co";
@@ -1282,6 +1284,29 @@ templates.forEach(template => {
     pricelist: "Price List",
     inventory: "Quantity List",
     inspection: "Date List"
+	const columns = {
+
+    attendance: {
+        first: "List",
+        second: "Status"
+    },
+
+    pricelist: {
+        first: "Product",
+        second: "Price"
+    },
+
+    inventory: {
+        first: "Item",
+        second: "Quantity"
+    },
+
+    inspection: {
+        first: "List",
+        second: "Date"
+    }
+
+};
 };
 
 const titleInput =
@@ -1295,6 +1320,60 @@ if (
         titles[selectedTemplate];
 
 }
+
+const columns = {
+
+    attendance: {
+        first: "Name",
+        second: "Status"
+    },
+
+    pricelist: {
+        first: "Product",
+        second: "Price"
+    },
+
+    inventory: {
+        first: "Item",
+        second: "Quantity"
+    },
+
+    inspection: {
+        first: "Item",
+        second: "Date"
+    }
+
+};
+
+const firstColumnInput =
+    document.getElementById("firstColumn");
+
+const secondColumnInput =
+    document.getElementById("secondColumn");
+
+if (
+    firstColumnInput.value === lastDefaultFirstColumn
+) {
+
+    firstColumnInput.value =
+        columns[selectedTemplate].first;
+
+}
+
+if (
+    secondColumnInput.value === lastDefaultSecondColumn
+) {
+
+    secondColumnInput.value =
+        columns[selectedTemplate].second;
+
+}
+
+lastDefaultFirstColumn =
+    columns[selectedTemplate].first;
+
+lastDefaultSecondColumn =
+    columns[selectedTemplate].second;
 
 lastDefaultTitle =
     titles[selectedTemplate];
