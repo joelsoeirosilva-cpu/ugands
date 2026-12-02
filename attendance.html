@@ -413,6 +413,20 @@ const currency =
         data.data.title || "Price List";
 let html="";
 
+html += `
+<div class="person"
+     style="
+        background:#f8fafc;
+        font-weight:bold;
+     ">
+
+    <strong>${data.data.firstColumnName || "Product"}</strong>
+
+    <strong>${data.data.secondColumnName || "Price"}</strong>
+
+</div>
+`;
+
 items.forEach((item, index) => {
 
     html += `
@@ -470,6 +484,20 @@ document.getElementById("pageTitle").innerText =
 
 let html = "";
 
+html += `
+<div class="person"
+     style="
+        background:#f8fafc;
+        font-weight:bold;
+     ">
+
+    <strong>${data.data.firstColumnName || "Item"}</strong>
+
+    <strong>${data.data.secondColumnName || "Quantity"}</strong>
+
+</div>
+`;
+
 items.forEach((item, index) => {
 
     html += `
@@ -507,6 +535,20 @@ document.getElementById("pageTitle").innerText =
     data.data.title || "Date List";
 
 let html = "";
+
+html += `
+<div class="person"
+     style="
+        background:#f8fafc;
+        font-weight:bold;
+     ">
+
+    <strong>${data.data.firstColumnName || "Item"}</strong>
+
+    <strong>${data.data.secondColumnName || "Date"}</strong>
+
+</div>
+`;
 
 items.forEach((item, index) => {
 
@@ -730,6 +772,21 @@ document.getElementById("attendanceList");
 let html = "";
 
 if (template === "attendance"){
+
+html += `
+<div class="person"
+     style="
+        background:#f8fafc;
+        font-weight:bold;
+     ">
+
+    <strong>${data.data.firstColumnName || "Name"}</strong>
+
+    <strong>${data.data.secondColumnName || "Status"}</strong>
+
+</div>
+`;
+
 participants.forEach((person, index) => {
 
     html += `
