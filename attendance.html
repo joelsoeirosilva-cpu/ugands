@@ -1030,12 +1030,18 @@ const items =
     window.appData.currency || "€";
 	let pdfData;
 	
+	const firstColumnName =
+    window.appData.firstColumnName || "List";
+
+const secondColumnName =
+    window.appData.secondColumnName || "Status";
+	
 	if(template === "attendance"){
 
     pdfData = {
 
-        header1: "List",
-        header2: "Status",
+		header1: firstColumnName,
+		header2: secondColumnName,
 
         rows: participants.map(person => ({
             col1: person.name,
@@ -1050,8 +1056,8 @@ else if(template === "pricelist"){
 
     pdfData = {
 
-        header1: "Product",
-        header2: "Price",
+header1: firstColumnName,
+header2: secondColumnName,
 
 rows: items.map(item => ({
     col1: item.product,
@@ -1065,8 +1071,8 @@ else if(template === "inventory"){
 
     pdfData = {
 
-        header1: "Item",
-        header2: "Quantity",
+header1: firstColumnName,
+header2: secondColumnName,
 
         rows: items.map(item => ({
             col1: item.item,
@@ -1080,8 +1086,8 @@ else if(template === "inspection"){
 
     pdfData = {
 
-        header1: "Item",
-        header2: "Date",
+header1: firstColumnName,
+header2: secondColumnName,
 
         rows: items.map(item => ({
             col1: item.item,
