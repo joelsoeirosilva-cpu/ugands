@@ -1308,6 +1308,19 @@ const expiresAt =
             Date.now() + 1 * 24 * 60 * 60 * 1000
           ).toISOString();
 
+const { data: sessionData } =
+    await db.auth.getUser();
+
+console.log("AUTH USER");
+console.log(sessionData);
+alert(
+    JSON.stringify(
+        sessionData.user,
+        null,
+        2
+    )
+);
+
 const { data, error } = await db
     .from("apps")
     .insert([
