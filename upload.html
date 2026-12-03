@@ -1323,8 +1323,11 @@ const { data, error } = await db
 	
 if(error){
 
-    console.log(error);
-    alert("Error saving application");
+    console.error(error);
+
+    alert(
+        JSON.stringify(error, null, 2)
+    );
 
     return;
 }
